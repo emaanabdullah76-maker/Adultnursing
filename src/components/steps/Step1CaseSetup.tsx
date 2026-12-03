@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CASE_WORKFLOW_SECTIONS } from '../../data/clinicalConstants';
 import { useAssessment } from '../../context/AssessmentContext';
 import {
@@ -16,8 +16,19 @@ export function Step1CaseSetup({ onOpenSaved }: Step1CaseSetupProps) {
     updateAssessment,
     savedAssessments,
     showStep1Validation,
+    resetAssessment,
   } = useAssessment();
   const { caseSetup } = assessmentData;
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
+
+  useEffect(() => {
+    if (!showResetConfirm) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowResetConfirm(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showResetConfirm]);
 
   const missingSupervisor = showStep1Validation && !caseSetup.supervisor.trim();
   const missingStudent = showStep1Validation && !caseSetup.studentName.trim();
@@ -45,7 +56,7 @@ export function Step1CaseSetup({ onOpenSaved }: Step1CaseSetupProps) {
         aria-label="Clinic Header"
         className="bg-surface-container-lowest rounded-[18px] p-4 shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-2"
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative shrink-0">
               <div
@@ -76,18 +87,29 @@ export function Step1CaseSetup({ onOpenSaved }: Step1CaseSetupProps) {
             </div>
           </div>
 
-          {savedAssessments.length > 0 && (
+          <div className="flex items-center gap-2 shrink-0 ml-auto">
+            {savedAssessments.length > 0 && (
+              <button
+                type="button"
+                onClick={onOpenSaved}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-full bg-surface-container-low border border-outline-variant text-[12px] font-semibold text-primary hover:bg-primary-container transition-colors whitespace-nowrap shrink-0"
+              >
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  folder_open
+                </span>
+                <span>Saved ({savedAssessments.length})</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={onOpenSaved}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-surface-container-low border border-outline-variant text-[12px] font-semibold text-primary hover:bg-primary-container transition-colors whitespace-nowrap shrink-0"
+              onClick={() => setShowResetConfirm(true)}
+              className="inline-flex items-center gap-1 px-3 py-2 min-h-[36px] rounded-full bg-red-50/80 border border-red-200/80 text-[12px] font-semibold text-red-700 hover:bg-red-100/80 active:scale-[0.98] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
             >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                folder_open
-              </span>
-              <span>Saved ({savedAssessments.length})</span>
+              <span aria-hidden="true">↻</span>
+              <span>New Patient</span>
             </button>
-          )}
+          </div>
         </div>
 
         <div className="flex flex-col gap-1 pt-2 border-t border-outline-variant/60">
@@ -280,6 +302,59 @@ export function Step1CaseSetup({ onOpenSaved }: Step1CaseSetupProps) {
           </div>
         </section>
       </div>
+
+      {showResetConfirm && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reset-patient-dialog-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowResetConfirm(false);
+          }}
+          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="w-full max-w-[360px] bg-surface-container-lowest rounded-[20px] p-5 shadow-2xl border border-outline-variant flex flex-col gap-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                  restart_alt
+                </span>
+              </div>
+              <div className="flex flex-col gap-1 min-w-0">
+                <h2
+                  id="reset-patient-dialog-title"
+                  className="text-[16px] font-semibold text-on-surface"
+                >
+                  New Patient
+                </h2>
+                <p className="text-[13px] leading-[19px] text-on-surface-variant">
+                  Start a new patient? This will clear all current entries.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setShowResetConfirm(false)}
+                className="min-h-[42px] px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant text-[13px] font-semibold text-on-surface hover:bg-surface-container transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  resetAssessment();
+                  setShowResetConfirm(false);
+                }}
+                className="min-h-[42px] px-4 py-2.5 rounded-xl bg-red-600 text-white text-[13px] font-semibold hover:bg-red-700 active:scale-[0.99] transition-colors"
+              >
+                Clear &amp; Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

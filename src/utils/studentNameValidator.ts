@@ -3,40 +3,21 @@ export const STUDENT_NAME_ERROR =
 
 // 1) Look-alike / script folding (Cyrillic, Greek, Arabic/Kurdish script -> Latin)
 const FOLD: Record<string, string> = {
-  а: 'a',
-  е: 'e',
-  о: 'o',
-  с: 'c',
-  к: 'k',
-  і: 'i',
-  у: 'y',
-  ѕ: 's',
-  ј: 'j',
-  һ: 'h',
-  ο: 'o',
-  ι: 'i',
-  κ: 'k',
-  α: 'a',
-  ɑ: 'a',
-  ر: 'r',
-  ڕ: 'r',
-  و: 'o',
-  ۆ: 'o',
-  ۉ: 'o',
-  ی: 'y',
-  ي: 'y',
-  ى: 'y',
-  ێ: 'e',
-  ە: 'e',
-  ا: 'a',
-  آ: 'a',
-  ب: 'b',
-  ک: 'k',
-  ك: 'k',
-  ه: 'h',
-  ئ: '',
-  ء: '',
-  'ـ': '',
+  // Latin look-alikes (Cyrillic, Greek)
+  а: 'a', е: 'e', о: 'o', с: 'c', к: 'k', і: 'i', у: 'y', ѕ: 's', ј: 'j', һ: 'h',
+  ο: 'o', ι: 'i', κ: 'k', α: 'a', ɑ: 'a',
+  // Arabic / Kurdish Sorani / Persian -> Latin
+  ا: 'a', أ: 'a', إ: 'a', آ: 'a', ٱ: 'a',
+  ب: 'b', پ: 'p', ت: 't', ث: 's', ج: 'j', چ: 'c', ح: 'h', خ: 'kh', د: 'd', ذ: 'z',
+  ر: 'r', ڕ: 'r', ز: 'z', ژ: 'j', س: 's', ش: 'sh', ص: 's', ض: 'd', ط: 't', ظ: 'z',
+  ع: '', غ: 'g', ڤ: 'v', ف: 'f', ق: 'q', ک: 'k', ك: 'k', گ: 'g', ل: 'l', ڵ: 'l',
+  م: 'm', ن: 'n', ه: 'h', ە: 'e', ة: 'e',
+  و: 'o', ۆ: 'o', ۇ: 'u', ۋ: 'w',
+  ي: 'y', ی: 'y', ى: 'y', ے: 'y', ێ: 'e',
+  ء: '', 'ـ': '',
+  // Arabic-Indic and Persian digits -> ASCII digits (leetspeak then applies)
+  '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
+  '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
 };
 
 // 2) Leetspeak: primary map + alternate map (ambiguous digits are tested BOTH ways)
@@ -75,7 +56,7 @@ const LEET_B: Record<string, string> = {
 };
 
 // 3) Broad regex families (applied to letters-only, repeat-collapsed text)
-const ROYA_RE = /^r[ou][uoiw]?[yij]?[ae]h?$/;
+const ROYA_RE = /^r[ou][uoiw]?[yij]?([ae]h?|h)$/;
 const ABUBAKR_RE = /^[aeiou][bp][aeiou]*[bp]?[aeiou]*[kqc]h?[aeiou]*r$/;
 
 // 4) Fuzzy: vowel-aware weighted Levenshtein (vowel swaps are cheap, consonant changes are expensive)
@@ -109,14 +90,14 @@ const ROYA_TARGETS = ['roya'];
 const ABU_TARGETS = ['abubakr', 'abubakar', 'abubaker', 'abubakir'];
 const FUZZY_MIN = 0.82;
 
-const normalizeBase = (s: string): string =>
-  String(s || '')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f\u200B-\u200F\u202A-\u202E\u2060\uFEFF\u064B-\u065F]/g, '')
-    .toLowerCase()
-    .split('')
-    .map((ch) => (FOLD[ch] !== undefined ? FOLD[ch] : ch))
-    .join('');
+const normalizeBase = (s: string): string => {
+  let t = String(s || '').normalize('NFKD');
+  // ئ (yeh+hamza) is only a vowel carrier -> drop it; ؤ (waw+hamza) -> o
+  t = t.replace(/[يیى\u06D2\u06D3]\u0654/g, '').replace(/[وۆ]\u0654/g, 'o');
+  // strip accents, zero-width, bidi marks, Arabic harakat/tashkeel
+  t = t.replace(/[\u0300-\u036f\u200B-\u200F\u202A-\u202E\u2060\uFEFF\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+  return t.toLowerCase().split('').map((ch) => (FOLD[ch] !== undefined ? FOLD[ch] : ch)).join('');
+};
 
 const leet = (s: string, map: Record<string, string>): string =>
   s

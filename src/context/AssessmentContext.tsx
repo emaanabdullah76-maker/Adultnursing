@@ -30,6 +30,7 @@ interface AssessmentContextValue {
   setCompletedRecord: (record: AssessmentData | null) => void;
   completeAssessment: () => Promise<void>;
   startNewPatient: () => void;
+  resetAssessment: () => void;
   savedAssessments: AssessmentData[];
   loadSavedRecord: (record: AssessmentData) => void;
   removeSavedRecord: (id: string) => void;
@@ -320,6 +321,10 @@ export function AssessmentProvider({ children }: { children: React.ReactNode }) 
     scrollToTop();
   }, [scrollToTop]);
 
+  const resetAssessment = useCallback(() => {
+    startNewPatient();
+  }, [startNewPatient]);
+
   const loadSavedRecord = useCallback(
     (record: AssessmentData) => {
       setAssessmentData(record);
@@ -362,6 +367,7 @@ export function AssessmentProvider({ children }: { children: React.ReactNode }) 
         setCompletedRecord,
         completeAssessment,
         startNewPatient,
+        resetAssessment,
         savedAssessments,
         loadSavedRecord,
         removeSavedRecord,
