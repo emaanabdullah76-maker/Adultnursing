@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adult Clinic – Medical &amp; Drug History | University of Raparin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="930962bd5accf1d2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'clinical-teal': '#0D9488',
+        'medical-blue': '#1D4ED8',
+        'primary': '#006A61',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003732',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF6FF',
+        'on-secondary-container': '#1E3A8A',
+        'surface': '#F2F2F7',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#0D9488',
+        'on-success': '#1D1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between">
+
+    <!-- Top Progress & Main Content -->
+    <div class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-gutter-xl">
+
+      <!-- 1. Top Progress Bar -->
+      <header class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">
+            Step 3 of 9 • Medical &amp; Drug History
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">
+            33%
+          </span>
+        </div>
+        <div role="progressbar" aria-valuenow="3" aria-valuemin="1" aria-valuemax="9" aria-label="History taking progress: Step 3 of 9" class="w-full h-1.5 bg-outline-variant rounded-full overflow-hidden">
+          <div class="h-full w-[33.3%] bg-clinical-teal rounded-full transition-transform duration-surface-enter ease-surface-enter"></div>
+        </div>
+      </header>
+
+      <form id="medical-drug-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- 2. Card 1: Past Medical History (PMH) -->
+        <section aria-labelledby="pmh-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs pb-gutter-xs border-b border-outline-variant/60">
+            <h2 id="pmh-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Past Medical History
+            </h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-2.5 py-0.5 rounded-full self-start border border-outline-variant/60">
+              Mnemonic: JAM THREADS
+            </span>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-xs" role="group" aria-label="Past Medical History Conditions">
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">Jaundice</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">Anemia</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">MI</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">TB</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="true" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-primary-container border border-clinical-teal text-on-primary-container text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">HTN</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">Rheumatic fever</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">Epilepsy</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">Asthma &amp; COPD</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">D.M</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+            <button type="button" aria-pressed="false" class="pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm min-w-0">Stroke</span>
+              <span class="tile-icon material-symbols-outlined text-[18px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+          </div>
+
+          <!-- Expandable Extra Note -->
+          <div id="pmh-extra-wrap" class="hidden flex-col gap-gutter-xs">
+            <input name="pmhExtra" type="text" placeholder="Other chronic condition or note..." class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3.5 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+          </div>
+          <button id="pmh-add-btn" type="button" class="self-start inline-flex items-center gap-1 text-primary hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal rounded-sm py-0.5 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Add extra note / condition</span>
+          </button>
+        </section>
+
+        <!-- 3. Card 2: Past Surgical & Hospitalization History -->
+        <section aria-labelledby="psh-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">medical_services</span>
+            <h2 id="psh-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Surgical &amp; Hospitalization
+            </h2>
+          </header>
+
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Past Surgical History (PSH)
+            </span>
+            <textarea name="pshNotes" rows="2" placeholder="List previous surgeries, procedures, and year (e.g., Appendectomy – 2019)..." class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change resize-y"></textarea>
+          </label>
+
+          <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Hospitalization History
+            </span>
+
+            <div id="hospitalization-list" class="flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-[0.85fr_1.15fr] gap-gutter-xs">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">When</span>
+                  <input name="hospWhen[]" type="text" placeholder="Month / Year" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Reason</span>
+                  <input name="hospReason[]" type="text" placeholder="Diagnosis or admission reason" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+                </label>
+              </div>
+            </div>
+
+            <button id="add-hosp-btn" type="button" class="self-start inline-flex items-center gap-1 text-primary hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal rounded-sm py-0.5 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add another hospitalization</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Card 3: Psychiatric History -->
+        <section aria-labelledby="psych-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs pb-gutter-xs border-b border-outline-variant/60">
+            <h2 id="psych-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Psychiatric History
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Mental health condition
+            </p>
+          </header>
+
+          <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Psychiatric History">
+            <button type="button" aria-pressed="false" class="psych-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="chip-icon material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Depression</span>
+            </button>
+            <button type="button" aria-pressed="false" class="psych-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="chip-icon material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Bipolar disorder</span>
+            </button>
+            <button type="button" aria-pressed="false" class="psych-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="chip-icon material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Schizophrenia</span>
+            </button>
+            <button type="button" aria-pressed="false" class="psych-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="chip-icon material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Anxiety</span>
+            </button>
+            <button type="button" aria-pressed="false" class="psych-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="chip-icon material-symbols-outlined text-[16px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Substance use</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. Card 4: Family & Allergy History -->
+        <section aria-labelledby="family-allergy-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <h2 id="family-allergy-title" class="sr-only">Family &amp; Allergy History</h2>
+
+          <!-- Family History -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Family History
+              </span>
+              <div class="grid grid-cols-2 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="Family History">
+                <button type="button" data-family="no" aria-checked="true" role="radio" class="family-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-family="yes" aria-checked="false" role="radio" class="family-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="family-detail-wrap" class="hidden flex-col gap-gutter-xs">
+              <textarea name="familyHistoryDetail" rows="2" placeholder="Specify hereditary or family conditions (e.g., Diabetes in father, HTN in mother)..." class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3.5 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none resize-y"></textarea>
+            </div>
+          </div>
+
+          <!-- Allergy History -->
+          <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                Allergy History
+              </span>
+              <span class="inline-flex items-center gap-1 bg-error/10 text-error border border-error/30 px-2.5 py-0.5 rounded-full">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Safety Check</span>
+              </span>
+            </div>
+
+            <!-- Food Allergy -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="food-allergy-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  Food Allergy
+                </label>
+                <button type="button" data-none-target="food-allergy-input" class="none-chip px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-clinical-teal transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">None</span>
+                </button>
+              </div>
+              <input id="food-allergy-input" name="foodAllergy" type="text" placeholder="e.g., Shellfish, Nuts, or None" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+            </div>
+
+            <!-- Drug Allergy -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="drug-allergy-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  Drug Allergy
+                </label>
+                <button type="button" data-none-target="drug-allergy-input" class="none-chip px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-clinical-teal transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">None</span>
+                </button>
+              </div>
+              <input id="drug-allergy-input" name="drugAllergy" type="text" placeholder="e.g., Penicillin, NSAIDs, or NKDA" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Card 5: Drug History -->
+        <section aria-labelledby="drug-history-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">medication</span>
+            <h2 id="drug-history-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Drug History
+            </h2>
+          </header>
+
+          <div id="medication-list" class="flex flex-col gap-gutter-md">
+            <!-- Medication Sub-Card -->
+            <div class="medication-card bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">
+                  Medication #1
+                </span>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                  Name of drug
+                </span>
+                <input name="drugName[]" type="text" placeholder="e.g., Lisinopril" class="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                  Group
+                </span>
+                <input name="drugGroup[]" type="text" placeholder="e.g., ACE Inhibitor" class="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+              </label>
+
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                    Dosage
+                  </span>
+                  <input name="drugDosage[]" type="text" placeholder="e.g., 10 mg" class="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                    Frequency
+                  </span>
+                  <input name="drugFrequency[]" type="text" placeholder="e.g., Once daily" class="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+                </label>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                  Route of administration
+                </span>
+                <div class="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Route of administration">
+                  <button type="button" role="radio" aria-checked="true" class="route-pill px-2.5 py-1 rounded-full bg-primary border border-primary text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Oral</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="route-pill px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">IV Infusion</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="route-pill px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">IM</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="route-pill px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">SC</span>
+                  </button>
+                  <button type="button" role="radio" aria-checked="false" class="route-pill px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Other</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="add-drug-btn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-primary-container text-on-primary-container border border-outline-variant font-label py-3 rounded-md hover:border-clinical-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Add Another Drug</span>
+          </button>
+        </section>
+
+        <!-- Inline Save Confirmation -->
+        <div id="save-feedback" role="status" aria-live="polite" class="hidden items-center gap-gutter-sm bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm rounded border border-clinical-teal/30">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">
+            Medical &amp; drug history saved. Ready for Step 4.
+          </span>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- 7. Sticky Bottom Action Bar -->
+    <footer class="z-20 bg-surface-container-lowest/85 backdrop-blur-xl border-t border-outline-variant/80 px-page-margin pt-gutter-md pb-gutter-lg">
+      <div class="grid grid-cols-[auto_1fr] gap-gutter-md">
+        <button id="back-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 bg-surface-container-low text-on-surface border border-outline-variant font-label px-5 py-3.5 rounded-md hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">← Back</span>
+        </button>
+
+        <button id="save-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="medical-drug-form" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-6 py-3.5 rounded-md shadow-[0_6px_20px_rgba(0,106,97,0.22)] hover:bg-on-primary-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Save &amp; Next →</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // PMH multi-select tiles
+      document.querySelectorAll('.pmh-tile').forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          var active = tile.getAttribute('aria-pressed') === 'true';
+          tile.setAttribute('aria-pressed', String(!active));
+          var icon = tile.querySelector('.tile-icon');
+          if (!active) {
+            tile.className = 'pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-primary-container border border-clinical-teal text-on-primary-container text-left transition-colors duration-state-change ease-state-change';
+            if (icon) {
+              icon.textContent = 'check_circle';
+              icon.className = 'tile-icon material-symbols-outlined text-[18px] text-primary shrink-0';
+            }
+          } else {
+            tile.className = 'pmh-tile flex items-center justify-between gap-1.5 px-3 py-2.5 rounded bg-surface-container-low border border-outline-variant text-on-surface text-left transition-colors duration-state-change ease-state-change';
+            if (icon) {
+              icon.textContent = 'radio_button_unchecked';
+              icon.className = 'tile-icon material-symbols-outlined text-[18px] text-outline shrink-0';
+            }
+          }
+        });
+      });
+
+      // PMH extra note
+      var pmhAddBtn = document.getElementById('pmh-add-btn');
+      var pmhExtraWrap = document.getElementById('pmh-extra-wrap');
+      if (pmhAddBtn && pmhExtraWrap) {
+        pmhAddBtn.addEventListener('click', function () {
+          pmhExtraWrap.classList.remove('hidden');
+          pmhExtraWrap.classList.add('flex');
+          var inp = pmhExtraWrap.querySelector('input');
+          if (inp) inp.focus();
+        });
+      }
+
+      // Add another hospitalization
+      var addHospBtn = document.getElementById('add-hosp-btn');
+      var hospList = document.getElementById('hospitalization-list');
+      if (addHospBtn && hospList) {
+        addHospBtn.addEventListener('click', function () {
+          var row = hospList.firstElementChild.cloneNode(true);
+          row.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+          hospList.appendChild(row);
+        });
+      }
+
+      // Psychiatric multi-select chips
+      document.querySelectorAll('.psych-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var active = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', String(!active));
+          var icon = chip.querySelector('.chip-icon');
+          if (!active) {
+            chip.className = 'psych-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary-container border border-clinical-teal text-on-primary-container transition-colors duration-state-change ease-state-change';
+            if (icon) {
+              icon.textContent = 'check_circle';
+              icon.className = 'chip-icon material-symbols-outlined text-[16px] text-primary shrink-0';
+            }
+          } else {
+            chip.className = 'psych-chip inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change';
+            if (icon) {
+              icon.textContent = 'radio_button_unchecked';
+              icon.className = 'chip-icon material-symbols-outlined text-[16px] text-outline shrink-0';
+            }
+          }
+        });
+      });
+
+      // Family history toggle
+      var familyBtns = document.querySelectorAll('.family-toggle');
+      var familyWrap = document.getElementById('family-detail-wrap');
+      familyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          familyBtns.forEach(function (b) {
+            b.setAttribute('aria-checked', 'false');
+            b.className = 'family-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'family-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change';
+          if (familyWrap) {
+            if (btn.getAttribute('data-family') === 'yes') {
+              familyWrap.classList.remove('hidden');
+              familyWrap.classList.add('flex');
+            } else {
+              familyWrap.classList.add('hidden');
+              familyWrap.classList.remove('flex');
+            }
+          }
+        });
+      });
+
+      // Allergy quick "None" chips
+      document.querySelectorAll('.none-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var targetId = chip.getAttribute('data-none-target');
+          var input = targetId ? document.getElementById(targetId) : null;
+          if (input) input.value = 'None';
+        });
+      });
+
+      // Route pills inside medication cards
+      function wireRoutePills(container) {
+        var pills = container.querySelectorAll('.route-pill');
+        pills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            pills.forEach(function (p) {
+              p.setAttribute('aria-checked', 'false');
+              p.className = 'route-pill px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change';
+            });
+            pill.setAttribute('aria-checked', 'true');
+            pill.className = 'route-pill px-2.5 py-1 rounded-full bg-primary border border-primary text-on-primary transition-colors duration-state-change ease-state-change';
+          });
+        });
+      }
+      document.querySelectorAll('.medication-card').forEach(wireRoutePills);
+
+      // Add another drug
+      var addDrugBtn = document.getElementById('add-drug-btn');
+      var medList = document.getElementById('medication-list');
+      if (addDrugBtn && medList) {
+        addDrugBtn.addEventListener('click', function () {
+          var count = medList.children.length + 1;
+          var clone = medList.firstElementChild.cloneNode(true);
+          clone.querySelectorAll('input').forEach(function (i) { i.value = ''; });
+          var label = clone.querySelector('span[data-design-text-token="label-sm"]');
+          if (label) label.textContent = 'Medication #' + count;
+          wireRoutePills(clone);
+          medList.appendChild(clone);
+        });
+      }
+
+      // Form submit feedback
+      var form = document.getElementById('medical-drug-form');
+      var feedback = document.getElementById('save-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.classList.remove('hidden');
+          feedback.classList.add('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

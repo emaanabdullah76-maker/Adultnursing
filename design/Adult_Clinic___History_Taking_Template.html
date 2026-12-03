@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adult Clinic – History Taking Template | University of Raparin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="930962bd5accf1d2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'clinical-teal': '#0D9488',
+        'medical-blue': '#1D4ED8',
+        'primary': '#006A61',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003732',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF6FF',
+        'on-secondary-container': '#1E3A8A',
+        'surface': '#F2F2F7',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#0D9488',
+        'on-success': '#1D1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between">
+
+    <!-- Top Progress & Main Content -->
+    <div class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-gutter-xl">
+
+      <!-- 1. Top Step Progress Bar -->
+      <header class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">
+            Step 2 of 9 • History Taking Template
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">
+            22%
+          </span>
+        </div>
+        <div role="progressbar" aria-valuenow="2" aria-valuemin="1" aria-valuemax="9" aria-label="History taking progress: Step 2 of 9" class="w-full h-1.5 bg-outline-variant rounded-full overflow-hidden">
+          <div class="h-full w-[22.2%] bg-clinical-teal rounded-full transition-transform duration-surface-enter ease-surface-enter"></div>
+        </div>
+      </header>
+
+      <!-- Protocol Reminder Banner -->
+      <button id="protocol-banner-btn" type="button" aria-pressed="false" class="w-full text-left bg-primary-container/75 rounded-lg p-gutter-md border border-outline-variant shadow-[0_4px_16px_rgba(13,148,136,0.06)] flex items-start gap-gutter-md hover:border-clinical-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal transition-colors duration-state-change ease-state-change">
+        <div class="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant/70 flex items-center justify-center text-primary shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">clean_hands</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container text-pretty">
+            Wash your hands. Introduce yourself, and ask permission to take a history.
+          </p>
+        </div>
+        <span id="protocol-check-icon" class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">
+          radio_button_unchecked
+        </span>
+      </button>
+
+      <form id="history-template-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- 2. Card 1: Patient Demographics -->
+        <section aria-labelledby="demographics-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">badge</span>
+            <h2 id="demographics-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Patient Demographics
+            </h2>
+          </header>
+
+          <!-- Patient Name -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Patient Name
+            </span>
+            <input name="patientName" type="text" placeholder="Enter patient full name" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-md px-3.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- 2-column row: Gender & Age -->
+          <div class="grid grid-cols-[1.25fr_0.75fr] gap-gutter-md items-end">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Gender
+              </span>
+              <div class="grid grid-cols-2 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="Gender">
+                <button type="button" data-gender="male" aria-checked="true" role="radio" class="gender-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                  <span class="w-2 h-2 rounded-full bg-clinical-teal shrink-0"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Male</span>
+                </button>
+                <button type="button" data-gender="female" aria-checked="false" role="radio" class="gender-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span class="w-2 h-2 rounded-full border border-outline shrink-0"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Female</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Age
+              </span>
+              <div class="relative flex items-center">
+                <input name="age" type="number" inputmode="numeric" min="0" max="120" placeholder="45" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-md tabular-nums pl-3.5 pr-10 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant absolute right-3 pointer-events-none">
+                  yrs
+                </span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Marital Status -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Marital Status
+            </span>
+            <div class="grid grid-cols-2 gap-gutter-xs" role="radiogroup" aria-label="Marital Status">
+              <button type="button" role="radio" aria-checked="false" class="marital-btn flex items-center gap-2 px-3 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span class="w-2.5 h-2.5 rounded-full border border-outline shrink-0"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Single</span>
+              </button>
+              <button type="button" role="radio" aria-checked="true" class="marital-btn flex items-center gap-2 px-3 py-2 rounded bg-primary-container border border-clinical-teal text-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="w-2.5 h-2.5 rounded-full bg-clinical-teal shrink-0"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Married</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="marital-btn flex items-center gap-2 px-3 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span class="w-2.5 h-2.5 rounded-full border border-outline shrink-0"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Divorced</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="marital-btn flex items-center gap-2 px-3 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span class="w-2.5 h-2.5 rounded-full border border-outline shrink-0"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Widowed</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2-column row: Education Level & Occupation -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Education Level
+              </span>
+              <select name="educationLevel" class="w-full bg-surface-container-low text-on-surface font-body text-body-md px-3 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value>Select</option>
+                <option value="none">No formal</option>
+                <option value="primary">Primary</option>
+                <option value="secondary" selected>Secondary</option>
+                <option value="diploma">Diploma</option>
+                <option value="bachelor">Bachelor&#39;s</option>
+                <option value="postgrad">Postgraduate</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Occupation
+              </span>
+              <input name="occupation" type="text" placeholder="e.g., Teacher" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-md px-3 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+
+          <!-- Residence -->
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Residence
+            </span>
+            <input name="residence" type="text" placeholder="City / District (e.g., Ranya, Sulaymaniyah)" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-md px-3.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- Blood Group -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Blood Group
+            </span>
+            <div class="grid grid-cols-4 gap-gutter-xs" role="radiogroup" aria-label="Blood Group">
+              <button type="button" role="radio" aria-checked="false" class="blood-btn py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">A+</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="blood-btn py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">A-</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="blood-btn py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">B+</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="blood-btn py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">B-</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="blood-btn py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">AB+</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="blood-btn py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">AB-</span>
+              </button>
+              <button type="button" role="radio" aria-checked="true" class="blood-btn py-2 rounded-full bg-primary border border-primary text-on-primary text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">O+</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="blood-btn py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-center transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">O-</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Card 2: Admission Information -->
+        <section aria-labelledby="admission-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">local_hospital</span>
+            <h2 id="admission-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Admission Information
+            </h2>
+          </header>
+
+          <!-- 2-column row: Date of Admission & Hospital Ward -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Date of Admission
+              </span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary absolute left-3 pointer-events-none">calendar_today</span>
+                <input name="admissionDate" type="date" value="2026-12-03" class="w-full bg-surface-container-low text-on-surface font-body text-body-sm tabular-nums pl-9 pr-2.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Hospital Ward
+              </span>
+              <input name="hospitalWard" type="text" placeholder="e.g., Medical B" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-md px-3 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+
+          <!-- Admitting Physician -->
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Admitting Physician
+            </span>
+            <input name="admittingPhysician" type="text" placeholder="Dr. Name" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-md px-3.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- Mode of Arrival -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              Mode of Arrival
+            </span>
+            <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Mode of Arrival">
+              <button type="button" role="radio" aria-checked="true" class="arrival-btn flex items-center justify-center gap-1.5 px-2 py-2 rounded bg-primary-container border border-clinical-teal text-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="w-2 h-2 rounded-full bg-clinical-teal shrink-0"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Walk-in</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="arrival-btn flex items-center justify-center gap-1.5 px-2 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span class="w-2 h-2 rounded-full border border-outline shrink-0"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Family</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" class="arrival-btn flex items-center justify-center gap-1.5 px-2 py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                <span class="w-2 h-2 rounded-full border border-outline shrink-0"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Ambulance</span>
+              </button>
+            </div>
+            <input name="arrivalNotes" type="text" placeholder="Optional arrival notes (e.g., wheelchair, referred)" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3.5 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <!-- History of Chief Complaint & Duration -->
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+              History of Chief Complaint &amp; Duration
+            </span>
+            <textarea name="chiefComplaint" rows="3" placeholder="Summarize primary complaint and duration in patient&#39;s own words..." class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-md px-3.5 py-2.5 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change resize-y"></textarea>
+          </label>
+        </section>
+
+        <!-- 4. Card 3: History of Presenting Complaint (SOCRATES) -->
+        <section aria-labelledby="socrates-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="socrates-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">
+                History of Presenting Complaint
+              </h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container bg-secondary-container px-2.5 py-0.5 rounded-full self-start border border-outline-variant/60">
+                Mnemonic: SOCRATES
+              </span>
+            </div>
+          </header>
+
+          <div id="socrates-rows" class="flex flex-col gap-gutter-sm">
+            <!-- S - Site -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">S</span>
+              </span>
+              <input name="socratesSite" type="text" placeholder="Site — Where is the symptom?" aria-label="Site" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- O - Onset -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">O</span>
+              </span>
+              <input name="socratesOnset" type="text" placeholder="Onset — Sudden or gradual?" aria-label="Onset" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- C - Character -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">C</span>
+              </span>
+              <input name="socratesCharacter" type="text" placeholder="Character — Sharp, dull, aching?" aria-label="Character" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- R - Radiation -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">R</span>
+              </span>
+              <input name="socratesRadiation" type="text" placeholder="Radiation — Does it spread?" aria-label="Radiation" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- A - Associations -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">A</span>
+              </span>
+              <input name="socratesAssociations" type="text" placeholder="Associations — Nausea, fever, etc." aria-label="Associations" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- T - Time course -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">T</span>
+              </span>
+              <input name="socratesTime" type="text" placeholder="Time course — Pattern over time" aria-label="Time course" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- E - Exacerbating factors -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">E</span>
+              </span>
+              <input name="socratesExacerbating" type="text" placeholder="Exacerbating — What worsens it?" aria-label="Exacerbating factors" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- R - Relieving factors -->
+            <label class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">R</span>
+              </span>
+              <input name="socratesRelieving" type="text" placeholder="Relieving — What eases it?" aria-label="Relieving factors" class="flex-1 min-w-0 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- S - Severity (0-10) -->
+            <div class="flex items-center gap-gutter-sm pt-1">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">S</span>
+              </span>
+              <div class="flex-1 min-w-0 bg-surface-container-low px-3 py-2 rounded border border-outline-variant flex items-center gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant shrink-0">
+                  Severity
+                </span>
+                <input id="severity-slider" name="socratesSeverity" type="range" min="0" max="10" value="6" aria-label="Severity scale 0 to 10" class="flex-1 accent-clinical-teal cursor-pointer">
+                <span id="severity-value" data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums shrink-0">
+                  6 / 10
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extra bullet / note -->
+          <div id="extra-notes-container" class="hidden flex-col gap-gutter-xs"></div>
+          <button id="add-note-btn" type="button" class="self-start inline-flex items-center gap-1 text-primary hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal rounded-sm py-1 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Add extra bullet / note</span>
+          </button>
+        </section>
+
+        <!-- Inline Save Confirmation -->
+        <div id="save-feedback" role="status" aria-live="polite" class="hidden items-center gap-gutter-sm bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm rounded border border-clinical-teal/30">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">
+            History taking template saved. Ready for Step 3.
+          </span>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- 5. Sticky Bottom Action Bar -->
+    <footer class="z-20 bg-surface-container-lowest/85 backdrop-blur-xl border-t border-outline-variant/80 px-page-margin pt-gutter-md pb-gutter-lg">
+      <div class="grid grid-cols-[auto_1fr] gap-gutter-md">
+        <button id="back-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 bg-surface-container-low text-on-surface border border-outline-variant font-label px-5 py-3.5 rounded-md hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">← Back</span>
+        </button>
+
+        <button id="save-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="history-template-form" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-6 py-3.5 rounded-md shadow-[0_6px_20px_rgba(0,106,97,0.22)] hover:bg-on-primary-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Save &amp; Next →</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Protocol banner toggle
+      var protocolBtn = document.getElementById('protocol-banner-btn');
+      var protocolIcon = document.getElementById('protocol-check-icon');
+      if (protocolBtn && protocolIcon) {
+        protocolBtn.addEventListener('click', function () {
+          var checked = protocolBtn.getAttribute('aria-pressed') === 'true';
+          protocolBtn.setAttribute('aria-pressed', String(!checked));
+          protocolIcon.textContent = !checked ? 'check_circle' : 'radio_button_unchecked';
+        });
+      }
+
+      // Radio chip helpers
+      function wireGroup(selector, activeClasses, inactiveClasses, dotSelector) {
+        var btns = document.querySelectorAll(selector);
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.setAttribute('aria-checked', 'false');
+              inactiveClasses.split(' ').forEach(function (c) { if (c) b.classList.add(c); });
+              activeClasses.split(' ').forEach(function (c) { if (c) b.classList.remove(c); });
+              if (dotSelector) {
+                var d = b.querySelector(dotSelector);
+                if (d) {
+                  d.classList.remove('bg-clinical-teal');
+                  d.classList.add('border', 'border-outline');
+                }
+              }
+            });
+            btn.setAttribute('aria-checked', 'true');
+            activeClasses.split(' ').forEach(function (c) { if (c) btn.classList.add(c); });
+            inactiveClasses.split(' ').forEach(function (c) { if (c) btn.classList.remove(c); });
+            if (dotSelector) {
+              var dot = btn.querySelector(dotSelector);
+              if (dot) {
+                dot.classList.add('bg-clinical-teal');
+                dot.classList.remove('border', 'border-outline');
+              }
+            }
+          });
+        });
+      }
+
+      wireGroup('.gender-btn', 'bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60', 'text-on-surface-variant', 'span.rounded-full');
+      wireGroup('.marital-btn', 'bg-primary-container border-clinical-teal text-on-primary-container', 'bg-surface-container-low border-outline-variant text-on-surface-variant', 'span.rounded-full');
+      wireGroup('.arrival-btn', 'bg-primary-container border-clinical-teal text-on-primary-container', 'bg-surface-container-low border-outline-variant text-on-surface-variant', 'span.rounded-full');
+      wireGroup('.blood-btn', 'bg-primary border-primary text-on-primary', 'bg-surface-container-low border-outline-variant text-on-surface-variant', null);
+
+      // Severity slider
+      var slider = document.getElementById('severity-slider');
+      var sliderVal = document.getElementById('severity-value');
+      if (slider && sliderVal) {
+        slider.addEventListener('input', function () {
+          sliderVal.textContent = slider.value + ' / 10';
+        });
+      }
+
+      // Add extra bullet / note
+      var addNoteBtn = document.getElementById('add-note-btn');
+      var notesContainer = document.getElementById('extra-notes-container');
+      if (addNoteBtn && notesContainer) {
+        addNoteBtn.addEventListener('click', function () {
+          notesContainer.classList.remove('hidden');
+          notesContainer.classList.add('flex');
+          var input = document.createElement('input');
+          input.type = 'text';
+          input.placeholder = 'Additional clinical note...';
+          input.className = 'w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3.5 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none';
+          notesContainer.appendChild(input);
+          input.focus();
+        });
+      }
+
+      // Form submit feedback
+      var form = document.getElementById('history-template-form');
+      var feedback = document.getElementById('save-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.classList.remove('hidden');
+          feedback.classList.add('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

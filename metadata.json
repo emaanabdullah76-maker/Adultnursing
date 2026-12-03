@@ -1,0 +1,6 @@
+{
+  "name": "Adult Clinic — University of Raparin",
+  "description": "2nd Stage History Taking, NEWS2 Observation, and Nursing Student Care Plan web application for the University of Raparin College of Nursing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

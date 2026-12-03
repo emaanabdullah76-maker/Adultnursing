@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adult Clinic – Social, Immunization &amp; Vitals | University of Raparin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="930962bd5accf1d2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'clinical-teal': '#0D9488',
+        'medical-blue': '#1D4ED8',
+        'primary': '#006A61',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003732',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF6FF',
+        'on-secondary-container': '#1E3A8A',
+        'surface': '#F2F2F7',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#0D9488',
+        'on-success': '#1D1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between">
+
+    <!-- Top Progress & Main Content -->
+    <div class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-gutter-xl">
+
+      <!-- 1. Top Progress Bar -->
+      <header class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">
+            Step 4 of 9 • Social, Immunization &amp; Vitals
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">
+            44%
+          </span>
+        </div>
+        <div role="progressbar" aria-valuenow="4" aria-valuemin="1" aria-valuemax="9" aria-label="History taking progress: Step 4 of 9" class="w-full h-1.5 bg-outline-variant rounded-full overflow-hidden">
+          <div class="h-full w-[44.4%] bg-clinical-teal rounded-full transition-transform duration-surface-enter ease-surface-enter"></div>
+        </div>
+      </header>
+
+      <form id="social-vitals-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- 2. Card 1: Social History -->
+        <section aria-labelledby="social-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">person_check</span>
+            <h2 id="social-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Social History
+            </h2>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Smoking -->
+            <div class="social-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Are you smoking?</span>
+                <div class="grid grid-cols-2 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant shrink-0" role="radiogroup" aria-label="Are you smoking?">
+                  <button type="button" data-val="yes" aria-checked="true" role="radio" class="social-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                  </button>
+                  <button type="button" data-val="no" aria-checked="false" role="radio" class="social-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                  </button>
+                </div>
+              </div>
+              <div class="social-detail flex flex-col gap-gutter-xs pt-1">
+                <input name="cigarettesPerDay" type="number" inputmode="numeric" min="0" placeholder="Number of cigarettes / day" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm tabular-nums px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Vapes -->
+            <div class="social-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Vapes</span>
+                <div class="grid grid-cols-2 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant shrink-0" role="radiogroup" aria-label="Vapes">
+                  <button type="button" data-val="yes" aria-checked="false" role="radio" class="social-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                  </button>
+                  <button type="button" data-val="no" aria-checked="true" role="radio" class="social-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                  </button>
+                </div>
+              </div>
+              <div class="social-detail hidden flex-col gap-gutter-xs pt-1">
+                <input name="vapeUsage" type="text" placeholder="Pods or mL of liquid per day/week" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Hookah -->
+            <div class="social-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Hookah</span>
+                <div class="grid grid-cols-2 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant shrink-0" role="radiogroup" aria-label="Hookah">
+                  <button type="button" data-val="yes" aria-checked="false" role="radio" class="social-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                  </button>
+                  <button type="button" data-val="no" aria-checked="true" role="radio" class="social-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                  </button>
+                </div>
+              </div>
+              <div class="social-detail hidden flex-col gap-gutter-xs pt-1">
+                <input name="hookahSessions" type="text" placeholder="Sessions per week" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Alcohol -->
+            <div class="social-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Are you alcoholic?</span>
+                <div class="grid grid-cols-2 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant shrink-0" role="radiogroup" aria-label="Are you alcoholic?">
+                  <button type="button" data-val="yes" aria-checked="false" role="radio" class="social-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                  </button>
+                  <button type="button" data-val="no" aria-checked="true" role="radio" class="social-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                  </button>
+                </div>
+              </div>
+              <div class="social-detail hidden flex-col gap-gutter-xs pt-1">
+                <input name="alcoholNotes" type="text" placeholder="Optional frequency or units per week..." class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Drug Use -->
+            <div class="social-row flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  Drug Use (History of illicit drug use)
+                </span>
+                <div class="grid grid-cols-2 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant shrink-0" role="radiogroup" aria-label="History of illicit drug use">
+                  <button type="button" data-val="yes" aria-checked="false" role="radio" class="social-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                  </button>
+                  <button type="button" data-val="no" aria-checked="true" role="radio" class="social-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                  </button>
+                </div>
+              </div>
+              <div class="social-detail hidden flex-col gap-gutter-xs pt-1">
+                <input name="illicitDrugNotes" type="text" placeholder="Optional substance and duration..." class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body text-body-sm px-3 py-2 rounded border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Card 2: Immunization History -->
+        <section aria-labelledby="immunization-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">vaccines</span>
+            <h2 id="immunization-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Immunization History
+            </h2>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Vaccine Rows -->
+            <div class="vaccine-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Influenza vaccine (current season)</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="Influenza vaccine">
+                <button type="button" data-state="yes" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-primary-container border border-clinical-teal text-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="vaccine-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">COVID-19 vaccine</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="COVID-19 vaccine">
+                <button type="button" data-state="yes" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-primary-container border border-clinical-teal text-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="vaccine-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">DTaP / Tdap (Diphtheria, Tetanus, Pertussis)</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="DTaP or Tdap vaccine">
+                <button type="button" data-state="yes" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-surface-container-lowest border border-outline text-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="vaccine-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">MMR (Measles, Mumps, Rubella)</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="MMR vaccine">
+                <button type="button" data-state="yes" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-surface-container-lowest border border-outline text-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="vaccine-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Hepatitis B (Hep B)</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="Hepatitis B vaccine">
+                <button type="button" data-state="yes" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-primary-container border border-clinical-teal text-on-primary-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="vaccine-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Hepatitis A (Hep A)</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="Hepatitis A vaccine">
+                <button type="button" data-state="yes" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-error/10 border border-error/30 text-error transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="vaccine-row flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant/50">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">PCV13 / PPSV23 (Pneumococcal vaccines)</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="Pneumococcal vaccines">
+                <button type="button" data-state="yes" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-surface-container-lowest border border-outline text-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="vaccine-row flex flex-col gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Varicella (Chickenpox)</span>
+              <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded border border-outline-variant" role="radiogroup" aria-label="Varicella vaccine">
+                <button type="button" data-state="yes" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Yes</span>
+                </button>
+                <button type="button" data-state="no" aria-checked="false" role="radio" class="vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">No</span>
+                </button>
+                <button type="button" data-state="unknown" aria-checked="true" role="radio" class="vax-btn py-1.5 rounded-sm bg-surface-container-lowest border border-outline text-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unknown</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Card 3: Vital Signs -->
+        <section aria-labelledby="vitals-title" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+          <header class="flex items-center gap-gutter-sm pb-gutter-xs border-b border-outline-variant/60">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">monitor_heart</span>
+            <h2 id="vitals-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Vital Signs
+            </h2>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+            <!-- BP -->
+            <label class="h-full bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">BP</span>
+              <div class="flex items-baseline justify-between gap-1">
+                <input name="bp" type="text" inputmode="decimal" placeholder="120/80" class="w-full min-w-0 bg-transparent border-0 p-0 text-on-surface placeholder:text-on-surface-variant/60 font-headline text-headline-md tabular-nums focus:ring-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">mmHg</span>
+              </div>
+            </label>
+
+            <!-- PR -->
+            <label class="h-full bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">PR</span>
+              <div class="flex items-baseline justify-between gap-1">
+                <input name="pr" type="number" inputmode="numeric" placeholder="72" class="w-full min-w-0 bg-transparent border-0 p-0 text-on-surface placeholder:text-on-surface-variant/60 font-headline text-headline-md tabular-nums focus:ring-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">bpm</span>
+              </div>
+            </label>
+
+            <!-- T -->
+            <label class="h-full bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">T</span>
+              <div class="flex items-baseline justify-between gap-1">
+                <input name="temp" type="number" step="0.1" inputmode="decimal" placeholder="36.8" class="w-full min-w-0 bg-transparent border-0 p-0 text-on-surface placeholder:text-on-surface-variant/60 font-headline text-headline-md tabular-nums focus:ring-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">°C</span>
+              </div>
+            </label>
+
+            <!-- SpO2 -->
+            <label class="h-full bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SpO2</span>
+              <div class="flex items-baseline justify-between gap-1">
+                <input name="spo2" type="number" inputmode="numeric" max="100" placeholder="98" class="w-full min-w-0 bg-transparent border-0 p-0 text-on-surface placeholder:text-on-surface-variant/60 font-headline text-headline-md tabular-nums focus:ring-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">%</span>
+              </div>
+            </label>
+
+            <!-- RR (spans 2 columns for clean balanced grid) -->
+            <label class="col-span-2 h-full bg-surface-container-low rounded-md p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">RR</span>
+              <div class="flex items-baseline justify-between gap-2">
+                <input name="rr" type="number" inputmode="numeric" placeholder="16" class="w-full min-w-0 bg-transparent border-0 p-0 text-on-surface placeholder:text-on-surface-variant/60 font-headline text-headline-md tabular-nums focus:ring-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant shrink-0">breaths/min</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Inline Save Confirmation -->
+        <div id="save-feedback" role="status" aria-live="polite" class="hidden items-center gap-gutter-sm bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm rounded border border-clinical-teal/30">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">
+            Social, immunization &amp; vitals saved. Ready for Step 5.
+          </span>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- 5. Sticky Bottom Action Bar -->
+    <footer class="z-20 bg-surface-container-lowest/85 backdrop-blur-xl border-t border-outline-variant/80 px-page-margin pt-gutter-md pb-gutter-lg">
+      <div class="grid grid-cols-[auto_1fr] gap-gutter-md">
+        <button id="back-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 bg-surface-container-low text-on-surface border border-outline-variant font-label px-5 py-3.5 rounded-md hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">← Back</span>
+        </button>
+
+        <button id="save-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="social-vitals-form" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-6 py-3.5 rounded-md shadow-[0_6px_20px_rgba(0,106,97,0.22)] hover:bg-on-primary-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Save &amp; Next →</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Social History Yes/No toggles + detail reveal
+      document.querySelectorAll('.social-row').forEach(function (row) {
+        var btns = row.querySelectorAll('.social-toggle');
+        var detail = row.querySelector('.social-detail');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.setAttribute('aria-checked', 'false');
+              b.className = 'social-toggle px-3 py-1 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change';
+            });
+            btn.setAttribute('aria-checked', 'true');
+            btn.className = 'social-toggle px-3 py-1 rounded-sm bg-surface-container-lowest text-primary shadow-sm border border-outline-variant/60 transition-colors duration-state-change ease-state-change';
+            if (detail) {
+              if (btn.getAttribute('data-val') === 'yes') {
+                detail.classList.remove('hidden');
+                detail.classList.add('flex');
+              } else {
+                detail.classList.add('hidden');
+                detail.classList.remove('flex');
+              }
+            }
+          });
+        });
+      });
+
+      // Immunization 3-state segmented pills
+      document.querySelectorAll('.vaccine-row').forEach(function (row) {
+        var btns = row.querySelectorAll('.vax-btn');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.setAttribute('aria-checked', 'false');
+              b.className = 'vax-btn py-1.5 rounded-sm text-on-surface-variant transition-colors duration-state-change ease-state-change';
+            });
+            btn.setAttribute('aria-checked', 'true');
+            var state = btn.getAttribute('data-state');
+            if (state === 'yes') {
+              btn.className = 'vax-btn py-1.5 rounded-sm bg-primary-container border border-clinical-teal text-on-primary-container transition-colors duration-state-change ease-state-change';
+            } else if (state === 'no') {
+              btn.className = 'vax-btn py-1.5 rounded-sm bg-error/10 border border-error/30 text-error transition-colors duration-state-change ease-state-change';
+            } else {
+              btn.className = 'vax-btn py-1.5 rounded-sm bg-surface-container-lowest border border-outline text-on-surface shadow-sm transition-colors duration-state-change ease-state-change';
+            }
+          });
+        });
+      });
+
+      // Form submit feedback
+      var form = document.getElementById('social-vitals-form');
+      var feedback = document.getElementById('save-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.classList.remove('hidden');
+          feedback.classList.add('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

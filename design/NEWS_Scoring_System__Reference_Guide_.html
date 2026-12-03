@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chart 1: The NEWS Scoring System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="930962bd5accf1d2===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'clinical-teal': '#0D9488',
+        'medical-blue': '#1D4ED8',
+        'primary': '#006A61',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003732',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF6FF',
+        'on-secondary-container': '#1E3A8A',
+        'surface': '#F2F2F7',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#0D9488',
+        'on-success': '#1D1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .news-band-0 { background-color: #FFFFFF; color: #1E293B; }
+    .news-band-1 { background-color: #FEF9C3; color: #1E293B; }
+    .news-band-2 { background-color: #FFEDD5; color: #1E293B; }
+    .news-band-3 { background-color: #FEE2E2; color: #1E293B; }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 250ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .accordion-content[data-collapsed="true"] {
+      grid-template-rows: 0fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased m-0">
+  <div class="w-full max-w-[390px] mx-auto bg-surface p-4">
+
+    <!-- Elevated White Accordion Card -->
+    <section aria-labelledby="news-ref-title" class="bg-surface-container-lowest rounded-lg shadow-[0_6px_24px_rgba(0,0,0,0.06)] border border-outline-variant/60 overflow-hidden">
+      <!-- Accordion Header -->
+      <button id="news-ref-toggle" type="button" aria-expanded="true" aria-controls="news-ref-panel" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-surface-container-low/60 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal focus-visible:ring-inset">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="w-8 h-8 rounded-sm bg-medical-blue text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">clinical_notes</span>
+          </span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 id="news-ref-title" class="font-title text-title-md text-on-surface leading-snug">
+              Chart 1: The NEWS Scoring System
+            </h2>
+            <div class="flex items-center">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-[11px] font-semibold">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">visibility</span>
+                Read-Only Reference
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <span id="news-ref-chevron-wrap" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0 transition-colors duration-state-change" aria-hidden="true">
+          <span id="news-ref-chevron" class="material-symbols-outlined text-[20px] transition-transform duration-200 rotate-180">expand_more</span>
+        </span>
+      </button>
+
+      <!-- Smoothly Expandable Body -->
+      <div id="news-ref-panel" class="accordion-content" data-collapsed="false">
+        <div class="accordion-inner">
+          <div class="border-t border-outline-variant px-3.5 pt-3.5 pb-4 flex flex-col gap-4">
+
+            <!-- Table 1: Physiological Parameter Scoring Table -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide">
+                  Physiological Parameter Scoring
+                </span>
+                <span class="font-body text-[11px] text-on-surface-variant">
+                  Swipe table →
+                </span>
+              </div>
+
+              <div class="overflow-x-auto rounded border border-outline-variant">
+                <table class="w-full border-collapse text-center min-w-[600px]">
+                  <thead>
+                    <tr class="border-b border-blue-700/30">
+                      <th rowspan="2" scope="col" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label text-[11px] leading-tight min-w-[138px] shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        Physiological parameter
+                      </th>
+                      <th colspan="7" scope="colgroup" class="bg-medical-blue text-white text-left px-3 py-1.5 font-label text-[11px] tracking-wide border-l border-white/20">
+                        Score
+                      </th>
+                    </tr>
+                    <tr class="border-b border-outline-variant">
+                      <th scope="col" class="px-2 py-1 news-band-3 font-label text-[11px] border-l border-outline-variant">3</th>
+                      <th scope="col" class="px-2 py-1 news-band-2 font-label text-[11px] border-l border-outline-variant">2</th>
+                      <th scope="col" class="px-2 py-1 news-band-1 font-label text-[11px] border-l border-outline-variant">1</th>
+                      <th scope="col" class="px-2 py-1 news-band-0 font-label text-[11px] border-l border-outline-variant">0</th>
+                      <th scope="col" class="px-2 py-1 news-band-1 font-label text-[11px] border-l border-outline-variant">1</th>
+                      <th scope="col" class="px-2 py-1 news-band-2 font-label text-[11px] border-l border-outline-variant">2</th>
+                      <th scope="col" class="px-2 py-1 news-band-3 font-label text-[11px] border-l border-outline-variant">3</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant font-body text-[11px] leading-snug tabular-nums">
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        Respiration rate (per minute)
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≤8</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">9–11</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">12–20</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">21–24</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≥25</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium border-t border-white/15 shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        SpO<sub>2</sub> Scale 1 (%)
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≤91</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">92–93</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">94–95</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">≥96</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">—</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium border-t border-white/15 shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        SpO<sub>2</sub> Scale 2 (%)
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≤83</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">84–85</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">86–87</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">88–92 / ≥93 on air</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">93–94 on oxygen</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">95–96 on oxygen</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≥97 on oxygen</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium border-t border-white/15 shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        Air or oxygen?
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">Oxygen</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">Air</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">—</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium border-t border-white/15 shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        Systolic blood pressure (mmHg)
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≤90</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">91–100</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">101–110</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">111–219</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≥220</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium border-t border-white/15 shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        Pulse (per minute)
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≤40</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">41–50</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">51–90</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">91–110</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">111–130</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≥131</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium border-t border-white/15 shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        Consciousness
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">Alert</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">CVPU</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="sticky left-0 z-10 bg-medical-blue text-white text-left px-2.5 py-2 font-label font-medium border-t border-white/15 shadow-[2px_0_6px_rgba(0,0,0,0.08)]">
+                        Temperature (°C)
+                      </th>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">≤35.0</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">—</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">35.1–36.0</td>
+                      <td class="px-1.5 py-2 news-band-0 border-l border-outline-variant">36.1–38.0</td>
+                      <td class="px-1.5 py-2 news-band-1 border-l border-outline-variant">38.1–39.0</td>
+                      <td class="px-1.5 py-2 news-band-2 border-l border-outline-variant">≥39.1</td>
+                      <td class="px-1.5 py-2 news-band-3 border-l border-outline-variant">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Table 2: NEW Score Clinical Risk & Response -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide">
+                NEW Score Clinical Risk &amp; Response
+              </span>
+
+              <div class="overflow-hidden rounded border border-outline-variant">
+                <table class="w-full border-collapse text-left">
+                  <thead>
+                    <tr class="bg-medical-blue text-white">
+                      <th scope="col" class="px-2.5 py-2 font-label text-[11px] leading-tight w-[38%]">NEW score</th>
+                      <th scope="col" class="px-2 py-2 font-label text-[11px] leading-tight border-l border-white/20 w-[26%] text-center">Clinical risk</th>
+                      <th scope="col" class="px-2.5 py-2 font-label text-[11px] leading-tight border-l border-white/20 w-[36%]">Response</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant font-body text-[11px] leading-snug">
+                    <tr class="bg-surface-container-lowest">
+                      <td class="px-2.5 py-2 font-medium text-on-surface">Aggregate score 0–4</td>
+                      <td class="px-2 py-2 border-l border-outline-variant text-center font-semibold news-band-0">Low</td>
+                      <td class="px-2.5 py-2 border-l border-outline-variant text-on-surface">Ward-based response</td>
+                    </tr>
+                    <tr class="bg-surface-container-lowest">
+                      <td class="px-2.5 py-2 font-medium text-on-surface">Red score (Score of 3 in any individual parameter)</td>
+                      <td class="px-2 py-2 border-l border-outline-variant text-center font-semibold news-band-1">Low–medium</td>
+                      <td class="px-2.5 py-2 border-l border-outline-variant text-on-surface">Urgent ward-based response*</td>
+                    </tr>
+                    <tr class="bg-surface-container-lowest">
+                      <td class="px-2.5 py-2 font-medium text-on-surface">Aggregate score 5–6</td>
+                      <td class="px-2 py-2 border-l border-outline-variant text-center font-semibold news-band-2">Medium</td>
+                      <td class="px-2.5 py-2 border-l border-outline-variant text-on-surface">Key threshold for urgent response*</td>
+                    </tr>
+                    <tr class="bg-surface-container-lowest">
+                      <td class="px-2.5 py-2 font-medium text-on-surface">Aggregate score 7 or more</td>
+                      <td class="px-2 py-2 border-l border-outline-variant text-center font-semibold news-band-3">High</td>
+                      <td class="px-2.5 py-2 border-l border-outline-variant text-on-surface">Urgent or emergency response**</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('news-ref-toggle');
+      var panel = document.getElementById('news-ref-panel');
+      var chevron = document.getElementById('news-ref-chevron');
+      if (toggleBtn && panel) {
+        toggleBtn.addEventListener('click', function () {
+          var isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+          panel.setAttribute('data-collapsed', String(isExpanded));
+          if (chevron) {
+            if (isExpanded) {
+              chevron.classList.remove('rotate-180');
+            } else {
+              chevron.classList.add('rotate-180');
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

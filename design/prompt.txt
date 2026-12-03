@@ -1,0 +1,25 @@
+You are building a mobile-first React + Tailwind CSS web application for the "University of Raparin – College of Nursing (Adult Clinic)" using the exported iOS-inspired UI screens. Keep the exact clean Apple/iOS design (light #F2F2F7 background, white rounded cards with soft shadows, clinical teal #0D9488 & medical blue #1D4ED8 accents).
+ARCHITECTURE & STATE MANAGEMENT (Vercel & Supabase/Firebase Ready):
+1. Create a single global React Context (AssessmentContext) holding one unified `assessmentData` JSON object across all 9 steps, auto-saved to `localStorage` on every change so students never lose progress.
+2. Wrap final submission in a dedicated `src/services/assessmentService.ts` file with `saveAssessment(data)` (currently saves to localStorage + exports/prints summary, structured cleanly so Supabase or Firebase Firestore can be plugged in later without changing any UI).
+3. Sticky bottom navigation on every page: "← Back" and "Save & Next →" (validates/saves current step state and smoothly scrolls to top of next step).
+PAGE-BY-PAGE FUNCTIONALITY:
+- Step 1 (Intro & Case Setup):
+  Inputs for `knownCaseOf`, `supervisor`, `studentName`, and `date` (default today). Displays the assessment workflow overview.
+- Step 2 (Demographics, Admission & SOCRATES):
+  Tap-to-check hygiene reminder banner. Inputs for Patient Demographics (Name, Gender toggle, Age, Marital Status, Education, Occupation, Residence, Blood Group pills), Admission Info (Date, Ward, Physician, Mode of Arrival, Chief Complaint & Duration), and all 9 SOCRATES pain fields + optional "+ Add extra note".
+- Step 3 (PMH, PSH, Psychiatric, Family, Allergy & Drug History):
+  PMH (JAM THREADS) multi-select checkmark/dot tiles + custom note. PSH textarea & repeatable Hospitalization entries (When, Reason). Psychiatric multi-select chips. Family History Yes/No toggle + expandable note. Food & Drug Allergy inputs with quick "None" toggles. Dynamic Drug History cards (+ Add Drug) with Name, Group, Dosage, Frequency, and Route pills.
+- Step 4 (Social, Immunization & Vital Signs):
+  Social History Yes/No toggles that conditionally reveal quantity inputs (cigarettes/day, vape pods/mL, hookah sessions/week, alcohol, illicit drug use). Immunization table with 3-way segmented pills (Yes / No / Unknown) for all 8 vaccines. Baseline Vital Signs numeric inputs (BP, PR, T, SpO2, RR).
+- Step 5 (Systems Enquiry):
+  Compact, low-scroll table-grid layout for all 9 systems (Cardiovascular, Respiratory, Gastrointestinal, Genitourinary, Neurological, Locomotor, Head Abnormality, Mouth & Oral Cavity, Nose). Tapping any row toggles a "Yes" dot/checkmark, plus a "+ Add extra note" field.
+- Step 6 (GCS & Pain Scales):
+  Interactive Glasgow Coma Scale (Eye 1–4, Verbal 1–5, Motor 1–6) that auto-calculates and displays live `GCS = X / 15`. Numerical Pain Scale (0–10) synced two-way with the Wong-Baker FACES (0, 2, 4, 6, 8, 10) so tapping either updates both.
+- Step 7 (mRS & Edema Chart):
+  Modified Rankin Scale (0–6) radio dot selector with live `mRS = X` badge. Edema Measurement Chart (None or Grade 1–4 radio dot selector) + optional location note.
+- Step 8 (NEWS2 Reference & Single-Column Observation Chart):
+  • Chart 1 & Clinical Risk Table: Wrapped in an expandable/collapsible accordion card (tapping the arrow reveals both strictly READ-ONLY reference tables).
+  • Chart 3 (Observation Chart): Single vertical observation column (NO multiple time columns). Includes Full Name, DOB, Date of Admission, plus Observation Date & Observation Time (exact checkup time). Tapping a color-coded range cell places a dot mark (•) for Respirations, Air/O2 (with O2 L/min & Device), Systolic BP, Pulse, Consciousness (Alert/Confusion/V/P/U), and Temperature. Auto-calculates `NEWS TOTAL` (with Low/Low-Medium/Medium/High risk badge), plus Monitoring Frequency, Escalation of Care (Y/N), and Initials.
+- Step 9 (Nursing Student Care Plan & Final Save):
+  Repeatable Care Plan cards (+ Add More Care Plan Entry). Each of the 4 sections (Nursing Diagnosis, Goals & Outcome, Nursing Interventions, Outcome Evaluation) supports BOTH dynamic Bullet Points (+ Add Bullet / remove ×) AND a Description/Note textarea. Clicking "Save & Complete Assessment ✓" calls `saveAssessment(assessmentData)` and shows a clean summary/confirmation view with an option to print/save as PDF or start a new patient. You can hotlink images from the html

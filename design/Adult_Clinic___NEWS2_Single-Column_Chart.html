@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adult Clinic – NEWS2 Single-Column Chart | University of Raparin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="930962bd5accf1d2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'clinical-teal': '#0D9488',
+        'medical-blue': '#1D4ED8',
+        'primary': '#006A61',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F4F1',
+        'on-primary-container': '#003732',
+        'secondary': '#1D4ED8',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFF6FF',
+        'on-secondary-container': '#1E3A8A',
+        'surface': '#F2F2F7',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#475569',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#0D9488',
+        'on-success': '#1D1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .news-band-0 { background-color: #FFFFFF; color: #1E293B; }
+    .news-band-1 { background-color: #FEF9C3; color: #1E293B; }
+    .news-band-2 { background-color: #FFEDD5; color: #1E293B; }
+    .news-band-3 { background-color: #FEE2E2; color: #1E293B; }
+    .news-risk-low { background-color: #DCFCE7; color: #14532D; }
+    .news-risk-lowmed { background-color: #FEF9C3; color: #713F12; }
+    .news-risk-med { background-color: #FFEDD5; color: #7C2D12; }
+    .news-risk-high { background-color: #FEE2E2; color: #7F1D1D; }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      opacity: 0.55;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between">
+
+    <!-- Top Progress & Main Content -->
+    <div class="flex flex-col gap-gutter-md px-page-margin pt-gutter-lg pb-gutter-xl">
+
+      <!-- 1. Top Progress Bar -->
+      <header class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">
+            Step 8 of 9 • NEWS2 Scoring &amp; Observation Chart
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0">
+            89%
+          </span>
+        </div>
+        <div role="progressbar" aria-valuenow="8" aria-valuemin="1" aria-valuemax="9" aria-label="History taking progress: Step 8 of 9" class="w-full h-1.5 bg-outline-variant rounded-full overflow-hidden">
+          <div class="h-full w-[88.9%] bg-clinical-teal rounded-full transition-transform duration-surface-enter ease-surface-enter"></div>
+        </div>
+      </header>
+
+      <!-- 2. Card 1: Chart 1 — The NEWS Scoring System (READ-ONLY REFERENCE TABLE) -->
+      <section aria-labelledby="chart1-title" class="bg-surface-container-lowest rounded-lg shadow-[0_4px_18px_rgba(0,0,0,0.06)] border border-outline-variant/60 overflow-hidden">
+        <button id="chart1-toggle" type="button" aria-expanded="false" class="w-full flex items-center justify-between gap-2 p-gutter-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">table_chart</span>
+            <h2 id="chart1-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-balance">
+              Chart 1: NEWS Scoring Reference (Read-Only)
+            </h2>
+          </div>
+          <span id="chart1-chevron" class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform duration-state-change ease-state-change shrink-0" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="chart1-panel" class="hidden flex-col gap-gutter-md px-gutter-md pb-gutter-md border-t border-outline-variant pt-gutter-md">
+          <div class="overflow-x-auto rounded border border-outline-variant">
+            <table class="w-full border-collapse text-center min-w-[560px]">
+              <thead>
+                <tr class="border-b border-outline-variant">
+                  <th class="text-left px-2 py-1.5 bg-surface-container text-on-surface font-label text-label-sm">Physiological parameter</th>
+                  <th class="px-2 py-1.5 news-band-3 font-label text-label-sm">3</th>
+                  <th class="px-2 py-1.5 news-band-2 font-label text-label-sm">2</th>
+                  <th class="px-2 py-1.5 news-band-1 font-label text-label-sm">1</th>
+                  <th class="px-2 py-1.5 news-band-0 font-label text-label-sm">0</th>
+                  <th class="px-2 py-1.5 news-band-1 font-label text-label-sm">1</th>
+                  <th class="px-2 py-1.5 news-band-2 font-label text-label-sm">2</th>
+                  <th class="px-2 py-1.5 news-band-3 font-label text-label-sm">3</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-sm tabular-nums">
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">Respiration rate (/min)</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≤8</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-1">9–11</td>
+                  <td class="px-1.5 py-1.5 news-band-0">12–20</td>
+                  <td class="px-1.5 py-1.5 news-band-1">—</td>
+                  <td class="px-1.5 py-1.5 news-band-2">21–24</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≥25</td>
+                </tr>
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">SpO2 Scale 1 (%)</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≤91</td>
+                  <td class="px-1.5 py-1.5 news-band-2">92–93</td>
+                  <td class="px-1.5 py-1.5 news-band-1">94–95</td>
+                  <td class="px-1.5 py-1.5 news-band-0">≥96</td>
+                  <td class="px-1.5 py-1.5 news-band-1">—</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-3">—</td>
+                </tr>
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">SpO2 Scale 2 (%)</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≤83</td>
+                  <td class="px-1.5 py-1.5 news-band-2">84–85</td>
+                  <td class="px-1.5 py-1.5 news-band-1">86–87</td>
+                  <td class="px-1.5 py-1.5 news-band-0">88–92 / ≥93 on air</td>
+                  <td class="px-1.5 py-1.5 news-band-1">93–94 on O2</td>
+                  <td class="px-1.5 py-1.5 news-band-2">95–96 on O2</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≥97 on O2</td>
+                </tr>
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">Air or oxygen?</td>
+                  <td class="px-1.5 py-1.5 news-band-3">—</td>
+                  <td class="px-1.5 py-1.5 news-band-2">Oxygen</td>
+                  <td class="px-1.5 py-1.5 news-band-1">—</td>
+                  <td class="px-1.5 py-1.5 news-band-0">Air</td>
+                  <td class="px-1.5 py-1.5 news-band-1">—</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-3">—</td>
+                </tr>
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">Systolic BP (mmHg)</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≤90</td>
+                  <td class="px-1.5 py-1.5 news-band-2">91–100</td>
+                  <td class="px-1.5 py-1.5 news-band-1">101–110</td>
+                  <td class="px-1.5 py-1.5 news-band-0">111–219</td>
+                  <td class="px-1.5 py-1.5 news-band-1">—</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≥220</td>
+                </tr>
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">Pulse (/min)</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≤40</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-1">41–50</td>
+                  <td class="px-1.5 py-1.5 news-band-0">51–90</td>
+                  <td class="px-1.5 py-1.5 news-band-1">91–110</td>
+                  <td class="px-1.5 py-1.5 news-band-2">111–130</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≥131</td>
+                </tr>
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">Consciousness</td>
+                  <td class="px-1.5 py-1.5 news-band-3">—</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-1">—</td>
+                  <td class="px-1.5 py-1.5 news-band-0">Alert</td>
+                  <td class="px-1.5 py-1.5 news-band-1">—</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-3">CVPU</td>
+                </tr>
+                <tr>
+                  <td class="text-left px-2 py-1.5 bg-surface-container-low">Temperature (°C)</td>
+                  <td class="px-1.5 py-1.5 news-band-3">≤35.0</td>
+                  <td class="px-1.5 py-1.5 news-band-2">—</td>
+                  <td class="px-1.5 py-1.5 news-band-1">35.1–36.0</td>
+                  <td class="px-1.5 py-1.5 news-band-0">36.1–38.0</td>
+                  <td class="px-1.5 py-1.5 news-band-1">38.1–39.0</td>
+                  <td class="px-1.5 py-1.5 news-band-2">≥39.1</td>
+                  <td class="px-1.5 py-1.5 news-band-3">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded border border-outline-variant overflow-hidden">
+            <div class="bg-surface-container px-2.5 py-1.5 border-b border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                NEW Score Clinical Risk &amp; Response
+              </span>
+            </div>
+            <table class="w-full border-collapse text-left font-body text-body-sm">
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-2.5 py-1.5">Aggregate score 0–4</td>
+                  <td class="px-2 py-1.5 news-risk-low font-label text-label-sm">Low</td>
+                  <td class="px-2.5 py-1.5">Ward-based response</td>
+                </tr>
+                <tr>
+                  <td class="px-2.5 py-1.5">Red score (Score of 3 in any individual parameter)</td>
+                  <td class="px-2 py-1.5 news-risk-lowmed font-label text-label-sm">Low–medium</td>
+                  <td class="px-2.5 py-1.5">Urgent ward-based response*</td>
+                </tr>
+                <tr>
+                  <td class="px-2.5 py-1.5">Aggregate score 5–6</td>
+                  <td class="px-2 py-1.5 news-risk-med font-label text-label-sm">Medium</td>
+                  <td class="px-2.5 py-1.5">Key threshold for urgent response*</td>
+                </tr>
+                <tr>
+                  <td class="px-2.5 py-1.5">Aggregate score 7 or more</td>
+                  <td class="px-2 py-1.5 news-risk-high font-label text-label-sm">High</td>
+                  <td class="px-2.5 py-1.5">Urgent or emergency response**</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Card 2: Chart 3 — The NEWS2 Observation Chart (SINGLE-COLUMN INTERACTIVE TABLE) -->
+      <section aria-labelledby="chart3-title" class="bg-surface-container-lowest rounded-lg p-gutter-md shadow-[0_4px_18px_rgba(0,0,0,0.06)] border border-outline-variant/60 flex flex-col gap-gutter-md">
+        <header class="pb-gutter-xs border-b border-outline-variant/60">
+          <h2 id="chart3-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            Chart 3: NEWS2 Observation Chart
+          </h2>
+        </header>
+
+        <!-- Patient & Observation Info Header -->
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <label class="col-span-2 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">FULL NAME</span>
+            <input type="text" placeholder="Enter patient full name" class="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-sm px-2.5 py-2 rounded-sm border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DATE OF BIRTH</span>
+            <input type="date" class="w-full bg-surface-container-low text-on-surface font-body text-body-sm tabular-nums px-2 py-2 rounded-sm border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DATE OF ADMISSION</span>
+            <input type="date" value="2026-12-03" class="w-full bg-surface-container-low text-on-surface font-body text-body-sm tabular-nums px-2 py-2 rounded-sm border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">OBSERVATION DATE</span>
+            <input type="date" value="2026-12-03" class="w-full bg-surface-container-low text-on-surface font-body text-body-sm tabular-nums px-2 py-2 rounded-sm border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">OBSERVATION TIME</span>
+            <input type="time" value="14:00" class="w-full bg-surface-container-low text-on-surface font-body text-body-sm tabular-nums px-2 py-2 rounded-sm border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Single Vertical Observation Table (3 Columns) -->
+        <div class="rounded border border-outline-variant overflow-hidden">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="bg-surface-container border-b border-outline-variant">
+                <th class="px-2.5 py-2 border-r border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Range / Value</span>
+                </th>
+                <th class="px-2 py-2 border-r border-outline-variant text-center w-14">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Score</span>
+                </th>
+                <th class="px-2 py-2 text-center w-16">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Mark</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="single-obs-body" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+
+        <!-- Bottom Summary Row -->
+        <div class="rounded border border-outline-variant overflow-hidden bg-surface-container-low">
+          <div class="flex items-center justify-between px-3 py-2.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">NEWS TOTAL</span>
+            <span id="single-total-badge" class="news-risk-low px-3 py-1 rounded font-label text-label-md tabular-nums">0</span>
+          </div>
+        </div>
+
+        <!-- Inline Save Confirmation -->
+        <div id="save-feedback" role="status" aria-live="polite" class="hidden items-center gap-gutter-sm bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm rounded border border-clinical-teal/30">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">
+            NEWS2 observation chart saved. Ready for Step 9.
+          </span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 4. Sticky Bottom Action Bar -->
+    <footer class="z-20 bg-surface-container-lowest/85 backdrop-blur-xl border-t border-outline-variant/80 px-page-margin pt-gutter-md pb-gutter-lg">
+      <div class="grid grid-cols-[auto_1fr] gap-gutter-md">
+        <button id="back-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1 bg-surface-container-low text-on-surface border border-outline-variant font-label px-5 py-3.5 rounded-md hover:bg-surface-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">← Back</span>
+        </button>
+
+        <button id="save-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label px-6 py-3.5 rounded-md shadow-[0_6px_20px_rgba(0,106,97,0.22)] hover:bg-on-primary-container active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Save &amp; Next →</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Collapsible Chart 1
+      var chart1Btn = document.getElementById('chart1-toggle');
+      var chart1Panel = document.getElementById('chart1-panel');
+      var chart1Chevron = document.getElementById('chart1-chevron');
+      if (chart1Btn && chart1Panel) {
+        chart1Btn.addEventListener('click', function () {
+          var expanded = chart1Btn.getAttribute('aria-expanded') === 'true';
+          chart1Btn.setAttribute('aria-expanded', String(!expanded));
+          if (!expanded) {
+            chart1Panel.classList.remove('hidden');
+            chart1Panel.classList.add('flex');
+            if (chart1Chevron) chart1Chevron.classList.add('rotate-180');
+          } else {
+            chart1Panel.classList.add('hidden');
+            chart1Panel.classList.remove('flex');
+            if (chart1Chevron) chart1Chevron.classList.remove('rotate-180');
+          }
+        });
+      }
+
+      var sections = [
+        {
+          id: 'rr',
+          title: 'Respirations (breaths/min)',
+          defaultIdx: 4,
+          rows: [
+            { label: '≥25', score: 3 },
+            { label: '21–24', score: 2 },
+            { label: '18–20', score: 0 },
+            { label: '15–17', score: 0 },
+            { label: '12–14', score: 0 },
+            { label: '9–11', score: 1 },
+            { label: '≤8', score: 3 }
+          ]
+        },
+        {
+          id: 'air',
+          title: 'Air or oxygen?',
+          defaultIdx: 0,
+          rows: [
+            { label: 'A = Air', score: 0, type: 'dot' },
+            { label: 'O2 L/min', score: 2, type: 'input', ph: 'e.g., 4 L/min' },
+            { label: 'Device', score: 2, type: 'input', ph: 'e.g., Nasal cannula' }
+          ]
+        },
+        {
+          id: 'bp',
+          title: 'C — Blood Pressure (Systolic, mmHg)',
+          defaultIdx: 6,
+          rows: [
+            { label: '≥220', score: 3 },
+            { label: '201–219', score: 0 },
+            { label: '181–200', score: 0 },
+            { label: '161–180', score: 0 },
+            { label: '141–160', score: 0 },
+            { label: '121–140', score: 0 },
+            { label: '111–120', score: 0 },
+            { label: '101–110', score: 1 },
+            { label: '91–100', score: 2 },
+            { label: '81–90', score: 3 },
+            { label: '71–80', score: 3 },
+            { label: '61–70', score: 3 },
+            { label: '51–60', score: 3 },
+            { label: '≤50', score: 3 }
+          ]
+        },
+        {
+          id: 'pulse',
+          title: 'C — Pulse (beats/min)',
+          defaultIdx: 6,
+          rows: [
+            { label: '≥131', score: 3 },
+            { label: '121–130', score: 2 },
+            { label: '111–120', score: 2 },
+            { label: '101–110', score: 1 },
+            { label: '91–100', score: 1 },
+            { label: '81–90', score: 0 },
+            { label: '71–80', score: 0 },
+            { label: '61–70', score: 0 },
+            { label: '51–60', score: 0 },
+            { label: '41–50', score: 1 },
+            { label: '31–40', score: 3 },
+            { label: '≤30', score: 3 }
+          ]
+        },
+        {
+          id: 'avpu',
+          title: 'D — Consciousness',
+          defaultIdx: 0,
+          rows: [
+            { label: 'Alert', score: 0 },
+            { label: 'Confusion', score: 3 },
+            { label: 'V', score: 3 },
+            { label: 'P', score: 3 },
+            { label: 'U', score: 3 }
+          ]
+        },
+        {
+          id: 'temp',
+          title: 'E — Temperature (°C)',
+          defaultIdx: 3,
+          rows: [
+            { label: '≥39.1°', score: 2 },
+            { label: '38.1–39.0°', score: 1 },
+            { label: '37.1–38.0°', score: 0 },
+            { label: '36.1–37.0°', score: 0 },
+            { label: '35.1–36.0°', score: 1 },
+            { label: '≤35.0°', score: 3 }
+          ]
+        }
+      ];
+
+      var selected = {};
+      sections.forEach(function (s) { selected[s.id] = s.defaultIdx; });
+
+      var tbody = document.getElementById('single-obs-body');
+      var totalBadge = document.getElementById('single-total-badge');
+
+      function updateTotal() {
+        var total = 0;
+        var hasThree = false;
+        sections.forEach(function (sec) {
+          var idx = selected[sec.id];
+          if (typeof idx === 'number' && sec.rows[idx]) {
+            var sc = sec.rows[idx].score;
+            total += sc;
+            if (sc === 3) hasThree = true;
+          }
+        });
+        if (totalBadge) {
+          totalBadge.textContent = String(total);
+          totalBadge.className = 'px-3 py-1 rounded font-label text-label-md tabular-nums ' +
+            (total >= 7 ? 'news-risk-high' : total >= 5 ? 'news-risk-med' : hasThree ? 'news-risk-lowmed' : 'news-risk-low');
+        }
+      }
+
+      function renderTable() {
+        tbody.innerHTML = '';
+        sections.forEach(function (sec) {
+          var secTr = document.createElement('tr');
+          secTr.className = 'bg-secondary-container/70';
+          var secTd = document.createElement('td');
+          secTd.colSpan = 3;
+          secTd.className = 'px-2.5 py-1.5 font-label text-label-sm text-on-secondary-container';
+          secTd.textContent = sec.title;
+          secTr.appendChild(secTd);
+          tbody.appendChild(secTr);
+
+          sec.rows.forEach(function (r, rIdx) {
+            var tr = document.createElement('tr');
+            tr.className = 'news-band-' + r.score;
+
+            var labelTd = document.createElement('td');
+            labelTd.className = 'px-2.5 py-1.5 border-r border-outline-variant font-body text-body-sm tabular-nums';
+            if (r.type === 'input') {
+              labelTd.innerHTML = '<div class="flex items-center justify-between gap-2">' +
+                '<span class="shrink-0">' + r.label + '</span>' +
+                '<input type="text" placeholder="' + r.ph + '" class="w-28 bg-surface-container-lowest/90 text-on-surface placeholder:text-on-surface-variant/60 font-body text-body-sm px-2 py-0.5 rounded-sm border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none">' +
+                '</div>';
+            } else {
+              labelTd.textContent = r.label;
+            }
+            tr.appendChild(labelTd);
+
+            var scoreTd = document.createElement('td');
+            scoreTd.className = 'px-2 py-1.5 border-r border-outline-variant text-center font-label text-label-sm tabular-nums';
+            scoreTd.textContent = String(r.score);
+            tr.appendChild(scoreTd);
+
+            var markTd = document.createElement('td');
+            markTd.className = 'px-2 py-1 text-center';
+            var isSelected = selected[sec.id] === rIdx;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('aria-pressed', String(isSelected));
+            btn.setAttribute('aria-label', sec.title + ' ' + r.label);
+            btn.className = 'w-full h-6 flex items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal';
+            btn.innerHTML = isSelected
+              ? '<span class="w-3.5 h-3.5 rounded-full bg-secondary shadow-sm inline-block"></span>'
+              : '<span class="w-3 h-3 rounded-full border border-outline/70 inline-block"></span>';
+            btn.addEventListener('click', function () {
+              selected[sec.id] = rIdx;
+              renderTable();
+              updateTotal();
+            });
+            markTd.appendChild(btn);
+            tr.appendChild(markTd);
+
+            tbody.appendChild(tr);
+          });
+        });
+      }
+
+      renderTable();
+      updateTotal();
+
+      // Save feedback
+      var saveBtn = document.getElementById('save-next-btn');
+      var feedback = document.getElementById('save-feedback');
+      if (saveBtn && feedback) {
+        saveBtn.addEventListener('click', function () {
+          feedback.classList.remove('hidden');
+          feedback.classList.add('flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

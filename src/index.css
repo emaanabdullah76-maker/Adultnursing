@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-clinical-teal: #0D9488;
+  --color-medical-blue: #1D4ED8;
+  --color-primary: #006A61;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E6F4F1;
+  --color-on-primary-container: #003732;
+  --color-secondary: #1D4ED8;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #EFF6FF;
+  --color-on-secondary-container: #1E3A8A;
+  --color-surface: #F2F2F7;
+  --color-on-surface: #1E293B;
+  --color-on-surface-variant: #475569;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F8FAFC;
+  --color-surface-container: #F1F5F9;
+  --color-outline: #94A3B8;
+  --color-outline-variant: #E2E8F0;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-success: #0D9488;
+  --color-on-success: #1D1D1D;
+
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 20px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-headline: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-title: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-label: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* NEWS2 color bands */
+.news-band-0 { background-color: #FFFFFF; color: #1E293B; }
+.news-band-1 { background-color: #FEF9C3; color: #1E293B; }
+.news-band-2 { background-color: #FFEDD5; color: #1E293B; }
+.news-band-3 { background-color: #FEE2E2; color: #1E293B; }
+
+.news-risk-low { background-color: #DCFCE7; color: #14532D; }
+.news-risk-lowmed { background-color: #FEF9C3; color: #713F12; }
+.news-risk-med { background-color: #FFEDD5; color: #7C2D12; }
+.news-risk-high { background-color: #FEE2E2; color: #7F1D1D; }
+
+/* Smooth CSS accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+.accordion-content[data-collapsed="true"] {
+  grid-template-rows: 0fr;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+.pdf-report-sheet {
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.pdf-section,
+.pdf-keep-together {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.pdf-report-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.pdf-report-sheet tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1e293b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-full {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .pdf-report-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}
