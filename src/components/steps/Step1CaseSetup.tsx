@@ -299,6 +299,28 @@ export function Step1CaseSetup({ onOpenSaved }: Step1CaseSetupProps) {
                 </span>
               )}
             </label>
+
+            {/* Known Case */}
+            <label className="w-full flex flex-col gap-1.5">
+              <span className="text-[13px] leading-[18px] font-semibold text-on-surface">
+                Known Case
+              </span>
+              <div className="relative flex items-center">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-[20px] absolute left-3.5 pointer-events-none text-primary"
+                >
+                  clinical_notes
+                </span>
+                <input
+                  type="text"
+                  value={caseSetup.knownCase ?? ''}
+                  onChange={(e) => updateField('knownCase', e.target.value)}
+                  placeholder="e.g., Known case of HTN, DM (optional)"
+                  className="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 text-[14px] pl-10 pr-3.5 py-2.5 rounded-xl border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none transition-colors"
+                />
+              </div>
+            </label>
           </div>
         </section>
       </div>

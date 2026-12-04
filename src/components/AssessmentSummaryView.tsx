@@ -326,6 +326,7 @@ export function AssessmentSummaryView({
             dosage: '',
             frequency: '',
             route: 'Oral' as const,
+            note: '',
           },
         ];
 
@@ -342,17 +343,23 @@ export function AssessmentSummaryView({
     {
       label: 'Vapes',
       answer: socialImmunizationVitals.vapes ? 'Yes' : 'No',
-      detail: '—',
+      detail: socialImmunizationVitals.vapes
+        ? dash(socialImmunizationVitals.vapesNotes)
+        : '—',
     },
     {
       label: 'Hookah',
       answer: socialImmunizationVitals.hookah ? 'Yes' : 'No',
-      detail: '—',
+      detail: socialImmunizationVitals.hookah
+        ? dash(socialImmunizationVitals.hookahNotes)
+        : '—',
     },
     {
       label: 'Are you alcoholic?',
       answer: socialImmunizationVitals.alcohol ? 'Yes' : 'No',
-      detail: '—',
+      detail: socialImmunizationVitals.alcohol
+        ? dash(socialImmunizationVitals.alcoholNotes)
+        : '—',
     },
     {
       label: 'Drug Use (Illicit)',
@@ -716,7 +723,7 @@ export function AssessmentSummaryView({
             </table>
           </header>
 
-          {/* SECTION 1: Student & Case Info (Compact 3-column single row) */}
+          {/* SECTION 1: Student & Case Info (Compact 4-column single row) */}
           <section
             className="pdf-section rounded-lg border overflow-hidden"
             style={{ borderColor: '#cbd5e1' }}
@@ -726,9 +733,10 @@ export function AssessmentSummaryView({
               <table style={{ width: '100%', tableLayout: 'fixed', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr>
-                    <th style={{ ...theadThStyle, width: '36%' }}>Supervisor</th>
-                    <th style={{ ...theadThStyle, width: '38%' }}>Student Name</th>
-                    <th style={{ ...theadThStyle, width: '26%' }}>Assessment Date</th>
+                    <th style={{ ...theadThStyle, width: '25%' }}>Supervisor</th>
+                    <th style={{ ...theadThStyle, width: '26%' }}>Student Name</th>
+                    <th style={{ ...theadThStyle, width: '18%' }}>Assessment Date</th>
+                    <th style={{ ...theadThStyle, width: '31%' }}>Known Case</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -736,6 +744,7 @@ export function AssessmentSummaryView({
                     <td style={cellBaseStyle}>{dash(caseSetup.supervisor)}</td>
                     <td style={cellBaseStyle}>{dash(caseSetup.studentName)}</td>
                     <td style={cellBaseStyle}>{dash(caseSetup.date)}</td>
+                    <td style={cellBaseStyle}>{dash(caseSetup.knownCase)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -793,12 +802,42 @@ export function AssessmentSummaryView({
                             ['Mode of Arrival', dash(historyTemplate.modeOfArrival)],
                             ['Arrival Notes', dash(historyTemplate.arrivalNotes)],
                             ['Chief Complaint & Duration', dash(historyTemplate.chiefComplaint)],
-                          ].map(([label, val]) => (
-                            <tr key={label}>
-                              <th style={{ ...thBaseStyle, width: '48%' }}>{label}</th>
-                              <td style={cellBaseStyle}>{val}</td>
-                            </tr>
-                          ))}
+                          ].map(([label, val]) => {
+                            const isChiefComplaint = label === 'Chief Complaint & Duration';
+                            return (
+                              <tr key={label}>
+                                <th
+                                  style={{
+                                    ...thBaseStyle,
+                                    width: '48%',
+                                    ...(isChiefComplaint
+                                      ? {
+                                          backgroundColor: '#fef08a',
+                                          color: '#713f12',
+                                          fontWeight: 700,
+                                        }
+                                      : {}),
+                                  }}
+                                >
+                                  {label}
+                                </th>
+                                <td
+                                  style={{
+                                    ...cellBaseStyle,
+                                    ...(isChiefComplaint
+                                      ? {
+                                          backgroundColor: '#fef08a',
+                                          color: '#0f172a',
+                                          fontWeight: 700,
+                                        }
+                                      : {}),
+                                  }}
+                                >
+                                  {val}
+                                </td>
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </td>
@@ -1070,12 +1109,13 @@ export function AssessmentSummaryView({
                 <table style={{ width: '100%', tableLayout: 'fixed', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr>
-                      <th style={{ ...theadThStyle, width: '6%', textAlign: 'center' }}>#</th>
-                      <th style={{ ...theadThStyle, width: '24%' }}>Name of Drug</th>
-                      <th style={{ ...theadThStyle, width: '20%' }}>Group</th>
-                      <th style={{ ...theadThStyle, width: '16%' }}>Dosage</th>
-                      <th style={{ ...theadThStyle, width: '18%' }}>Frequency</th>
-                      <th style={{ ...theadThStyle, width: '16%' }}>Route</th>
+                      <th style={{ ...theadThStyle, width: '5%', textAlign: 'center' }}>#</th>
+                      <th style={{ ...theadThStyle, width: '20%' }}>Name of Drug</th>
+                      <th style={{ ...theadThStyle, width: '16%' }}>Group</th>
+                      <th style={{ ...theadThStyle, width: '12%' }}>Dosage</th>
+                      <th style={{ ...theadThStyle, width: '14%' }}>Frequency</th>
+                      <th style={{ ...theadThStyle, width: '12%' }}>Route</th>
+                      <th style={{ ...theadThStyle, width: '21%' }}>Description / Note</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1089,6 +1129,7 @@ export function AssessmentSummaryView({
                         <td style={cellBaseStyle}>
                           {med.name.trim() ? dash(med.route) : '—'}
                         </td>
+                        <td style={cellBaseStyle}>{dash(med.note)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1201,9 +1242,16 @@ export function AssessmentSummaryView({
                   <tbody>
                     <tr>
                       <td style={{ ...cellBaseStyle, fontWeight: 700 }}>
-                        {socialImmunizationVitals.vitals.bp.trim()
-                          ? `${socialImmunizationVitals.vitals.bp.trim()} mmHg`
-                          : '—'}
+                        {(() => {
+                          const rawBp = socialImmunizationVitals.vitals.bp.trim();
+                          if (!rawBp || rawBp === '/') return '—';
+                          if (rawBp.includes('/')) {
+                            const [sys = '', dia = ''] = rawBp.split('/');
+                            if (!sys.trim() && !dia.trim()) return '—';
+                            return `${sys.trim() || '—'}/${dia.trim() || '—'} mmHg`;
+                          }
+                          return `${rawBp} mmHg`;
+                        })()}
                       </td>
                       <td style={{ ...cellBaseStyle, fontWeight: 700 }}>
                         {socialImmunizationVitals.vitals.pr.trim()

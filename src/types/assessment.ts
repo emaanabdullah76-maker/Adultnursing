@@ -19,6 +19,7 @@ export interface MedicationEntry {
   dosage: string;
   frequency: string;
   route: MedicationRoute;
+  note?: string;
 }
 
 export interface CarePlanSectionData {
@@ -49,6 +50,7 @@ export interface AssessmentData {
     supervisor: string;
     studentName: string;
     date: string;
+    knownCase?: string;
   };
 
   historyTemplate: {
@@ -99,8 +101,11 @@ export interface AssessmentData {
     smoking: boolean;
     cigarettesPerDay: string;
     vapes: boolean;
+    vapesNotes?: string;
     hookah: boolean;
+    hookahNotes?: string;
     alcohol: boolean;
+    alcoholNotes?: string;
     illicitDrugUse: boolean;
     illicitDrugNotes: string;
     immunizations: Record<string, ImmunizationStatus>;
@@ -217,6 +222,7 @@ export function createInitialAssessmentData(): AssessmentData {
       supervisor: '',
       studentName: '',
       date: today,
+      knownCase: '',
     },
 
     historyTemplate: {
@@ -268,6 +274,7 @@ export function createInitialAssessmentData(): AssessmentData {
           dosage: '',
           frequency: '',
           route: 'Oral',
+          note: '',
         },
       ],
     },
@@ -276,8 +283,11 @@ export function createInitialAssessmentData(): AssessmentData {
       smoking: false,
       cigarettesPerDay: '',
       vapes: false,
+      vapesNotes: '',
       hookah: false,
+      hookahNotes: '',
       alcohol: false,
+      alcoholNotes: '',
       illicitDrugUse: false,
       illicitDrugNotes: '',
       immunizations: {

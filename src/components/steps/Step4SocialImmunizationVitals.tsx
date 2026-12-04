@@ -21,7 +21,12 @@ export function Step4SocialImmunizationVitals() {
   };
 
   const setSocialText = (
-    textKey: 'cigarettesPerDay' | 'illicitDrugNotes',
+    textKey:
+      | 'cigarettesPerDay'
+      | 'vapesNotes'
+      | 'hookahNotes'
+      | 'alcoholNotes'
+      | 'illicitDrugNotes',
     val: string
   ) => {
     updateAssessment((prev) => ({
@@ -59,10 +64,24 @@ export function Step4SocialImmunizationVitals() {
     }));
   };
 
+  const [bpSystolic = '', bpDiastolic = ''] = (siv.vitals.bp || '').split('/');
+
+  const handleBpSideChange = (side: 'sys' | 'dia', raw: string) => {
+    const digits = raw.replace(/[^\d]/g, '').slice(0, 3);
+    const nextSys = side === 'sys' ? digits : bpSystolic.replace(/[^\d]/g, '').slice(0, 3);
+    const nextDia = side === 'dia' ? digits : bpDiastolic.replace(/[^\d]/g, '').slice(0, 3);
+    setVital('bp', nextSys || nextDia ? `${nextSys}/${nextDia}` : '');
+  };
+
   const socialItems: Array<{
     label: string;
     boolKey: 'smoking' | 'vapes' | 'hookah' | 'alcohol' | 'illicitDrugUse';
-    textKey?: 'cigarettesPerDay' | 'illicitDrugNotes';
+    textKey?:
+      | 'cigarettesPerDay'
+      | 'vapesNotes'
+      | 'hookahNotes'
+      | 'alcoholNotes'
+      | 'illicitDrugNotes';
     inputType?: string;
     placeholder?: string;
   }> = [
@@ -76,14 +95,23 @@ export function Step4SocialImmunizationVitals() {
     {
       label: 'Vapes',
       boolKey: 'vapes',
+      textKey: 'vapesNotes',
+      inputType: 'text',
+      placeholder: 'Optional frequency, nicotine strength, duration...',
     },
     {
       label: 'Hookah',
       boolKey: 'hookah',
+      textKey: 'hookahNotes',
+      inputType: 'text',
+      placeholder: 'Optional sessions per week, duration...',
     },
     {
       label: 'Are you alcoholic?',
       boolKey: 'alcohol',
+      textKey: 'alcoholNotes',
+      inputType: 'text',
+      placeholder: 'Optional type, quantity, frequency, duration...',
     },
     {
       label: 'Drug Use (History of illicit drug use)',
@@ -164,7 +192,7 @@ export function Step4SocialImmunizationVitals() {
                         type={item.inputType}
                         inputMode={item.inputType === 'number' ? 'numeric' : undefined}
                         min={item.inputType === 'number' ? 0 : undefined}
-                        value={siv[item.textKey]}
+                        value={siv[item.textKey] ?? ''}
                         onChange={(e) => setSocialText(item.textKey!, e.target.value)}
                         placeholder={item.placeholder}
                         className="w-full bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 text-[13px] tabular-nums px-3 py-2 rounded-xl border border-outline-variant focus:bg-surface-container-lowest focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none"
@@ -265,20 +293,42 @@ export function Step4SocialImmunizationVitals() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 items-stretch">
           {/* BP */}
-          <label className="h-full bg-surface-container-low rounded-[14px] p-3 border border-outline-variant flex flex-col justify-between gap-1.5 focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors">
+          <div className="h-full bg-surface-container-low rounded-[14px] p-3 border border-outline-variant flex flex-col justify-between gap-1.5 focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors">
             <span className="text-[13px] font-semibold text-on-surface">BP</span>
             <div className="flex items-baseline justify-between gap-1 min-w-0">
-              <input
-                type="text"
-                inputMode="decimal"
-                value={siv.vitals.bp}
-                onChange={(e) => setVital('bp', e.target.value)}
-                placeholder="120/80"
-                className="w-full min-w-0 bg-transparent border-0 p-0 text-on-surface placeholder:text-on-surface-variant/60 text-[18px] sm:text-[19px] font-bold tabular-nums focus:ring-0 focus:outline-none"
-              />
+              <div className="flex items-baseline min-w-0 flex-1">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={3}
+                  aria-label="Systolic blood pressure"
+                  value={bpSystolic}
+                  onChange={(e) => handleBpSideChange('sys', e.target.value)}
+                  placeholder="120"
+                  className="w-[3.2ch] min-w-0 bg-transparent border-0 p-0 text-right text-on-surface placeholder:text-on-surface-variant/60 text-[17px] sm:text-[18px] font-bold tabular-nums focus:ring-0 focus:outline-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="px-0.5 text-[17px] sm:text-[18px] font-bold text-on-surface-variant select-none shrink-0"
+                >
+                  /
+                </span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={3}
+                  aria-label="Diastolic blood pressure"
+                  value={bpDiastolic}
+                  onChange={(e) => handleBpSideChange('dia', e.target.value)}
+                  placeholder="80"
+                  className="w-[3.2ch] min-w-0 bg-transparent border-0 p-0 text-left text-on-surface placeholder:text-on-surface-variant/60 text-[17px] sm:text-[18px] font-bold tabular-nums focus:ring-0 focus:outline-none"
+                />
+              </div>
               <span className="text-[11px] font-medium text-on-surface-variant shrink-0">mmHg</span>
             </div>
-          </label>
+          </div>
 
           {/* PR */}
           <label className="h-full bg-surface-container-low rounded-[14px] p-3 border border-outline-variant flex flex-col justify-between gap-1.5 focus-within:border-clinical-teal focus-within:bg-surface-container-lowest transition-colors">

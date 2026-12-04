@@ -108,6 +108,7 @@ export function Step3MedicalDrugHistory() {
             dosage: '',
             frequency: '',
             route: 'Oral',
+            note: '',
           },
         ],
       },
@@ -116,7 +117,7 @@ export function Step3MedicalDrugHistory() {
 
   const updateMedication = (
     id: string,
-    field: 'name' | 'group' | 'dosage' | 'frequency' | 'route',
+    field: 'name' | 'group' | 'dosage' | 'frequency' | 'route' | 'note',
     val: string
   ) => {
     updateAssessment((prev) => ({
@@ -696,6 +697,19 @@ export function Step3MedicalDrugHistory() {
                   })}
                 </div>
               </div>
+
+              <label className="flex flex-col gap-1">
+                <span className="text-[12px] font-medium text-on-surface">
+                  Description / Note
+                </span>
+                <input
+                  type="text"
+                  value={med.note ?? ''}
+                  onChange={(e) => updateMedication(med.id, 'note', e.target.value)}
+                  placeholder="e.g., After meals, adherence or clinical note..."
+                  className="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/70 text-[13px] px-3 py-2 rounded-xl border border-outline-variant focus:border-clinical-teal focus:ring-2 focus:ring-clinical-teal/20 focus:outline-none"
+                />
+              </label>
             </div>
           ))}
         </div>
